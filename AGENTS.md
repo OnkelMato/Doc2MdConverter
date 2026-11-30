@@ -55,7 +55,7 @@ The result json is as follows
  
 ## Architectural Decision Records
 
-The ADRs are underneath `ADR/` and follow the MADR template.
+Keep architecture decision records in lowercase `adr/` and follow the MADR format in `adr/template.md`. Copy the template to a zero-padded, sequential filename such as `0001-document-extraction-library.md`; set its status and date, explain the context and drivers, compare options, and record the outcome and consequences. Add each record to `adr/README.md`. When a decision is superseded, update its status and link the replacement without rewriting its historical rationale.
 
 ## Development and Docker Commands
 
