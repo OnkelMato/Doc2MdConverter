@@ -13,4 +13,6 @@ Keep accepted decisions as historical records. When a decision changes, mark the
 
 ## Decisions
 
-No architectural decisions have been recorded yet.
+- [0001: Use Python as the programming language](0001-use-python.md)
+- [0002: Run the service in a Docker container](0002-use-docker-container.md)
+- [0003: Use a hybrid document extraction model](0003-hybrid-document-extraction.md)
