@@ -35,6 +35,17 @@ The response contains the Markdown in `contents`, an empty `keywords` array, and
 ## Run with Docker
 
 ```sh
-docker build -t doc2md .
-docker run --rm -p 3243:3243 doc2md
+docker build -t doc2mdconverter .
+docker run --rm -p 3243:3243 doc2mdconverter
 ```
+
+## Run from GitHub Container Registry
+
+The GitHub Actions workflow publishes the `latest` tag for `ghcr.io/onkelmato/doc2mdconverter` when there is a push to `main`. You can also run the workflow manually from GitHub Actions.
+
+```sh
+docker pull ghcr.io/onkelmato/doc2mdconverter:latest
+docker run --rm -p 3243:3243 ghcr.io/onkelmato/doc2mdconverter:latest
+```
+
+For anonymous pulls, set the published package visibility to Public in GitHub. For a private package, run `docker login ghcr.io` with an account that has package access before pulling.
