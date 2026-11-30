@@ -6,6 +6,8 @@ The service accepts documents over a REST API and returns their contents as Mark
 
 ## REST Endpoints
 
+The initial service exposes `GET /heartbeat`, which returns `{"status": "alive"}` when running.
+
 The following command is used to invoke the service
 
     curl -X POST \
@@ -59,7 +61,7 @@ Keep architecture decision records in lowercase `adr/` and follow the MADR forma
 
 ## Development and Docker Commands
 
-Use a virtual environment for local work. Once dependencies and the application entry point are defined, document their exact setup and launch commands here and in `README.md`. Common project commands are:
+Use a virtual environment for local work. Start the service from the repository root with `PYTHONPATH=src python -m doc2md`. Common project commands are:
 
 - `python -m pytest` — run the test suite.
 - `docker build -t doc2md .` — build the service image from the root `Dockerfile`.
