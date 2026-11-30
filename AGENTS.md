@@ -1,0 +1,81 @@
+# Repository Guidelines
+
+## Project Structure
+
+The service accepts documents over a REST API and returns their contents as Markdown and corresponding metadata. Keep application code under `src/`, organized into focused modules for API routes, document extraction, and shared configuration. Put automated tests under `tests/` and keep container build files, such as `Dockerfile`, at the repository root. Add fixtures only when they are small, non-sensitive sample documents.
+
+## REST Endpoints
+
+The following command is used to invoke the service
+
+    curl -X POST \
+    -H "Content-Type: application/pdf" \
+    --data-binary "@your_document.xlsx" \
+    http://localhost:3243/convert
+
+The result json is as follows
+
+    {
+        "contents": "<markdown contents>",
+        "keywords": [
+            "keyword 1",
+            "keyword 2"
+        ],
+        "metadata": {
+            "md5_hash": "hash",
+            "size": "size in bytes",
+            "filename": "name of the file",
+            "document_id": "id of the document",
+            "content_type": "content type of the document"
+        }
+    }
+
+The following command is used to get a list of supported file types
+
+    curl -X GET http://localhost:3243/supported
+
+The result json is as follows
+
+    {
+        "metadata": [
+        {
+            "extensions": "extensions with dot and comma separated",
+            "content_type": "content type",
+            "processor": "local|ai"
+        },
+        {
+            "extensions": "extensions with dot and comma separated",
+            "content_type": "content type",
+            "processor": "local|ai"
+        },
+        ]
+    }
+
+
+ 
+## Architectural Decision Records
+
+The ADRs are underneath `ADR/` and follow the MADR template.
+
+## Development and Docker Commands
+
+Use a virtual environment for local work. Once dependencies and the application entry point are defined, document their exact setup and launch commands here and in `README.md`. Common project commands are:
+
+- `python -m pytest` — run the test suite.
+- `docker build -t doc2md .` — build the service image from the root `Dockerfile`.
+- `docker run --rm -p 3243:3243 doc2md` — run the container and expose the API locally; adjust the port to match the configured server.
+
+Run these from the repository root. Keep local secrets in environment variables or an ignored `.env` file; never bake credentials into the image.
+
+
+## Python Style
+
+Use four spaces for indentation, descriptive `snake_case` names for modules, functions, and variables, and `PascalCase` for classes. Keep route handlers thin and put format-specific extraction logic in separate functions or modules. Add type hints to public interfaces and document non-obvious extraction behavior. Follow any formatter or linter configuration added to the repository; none is configured yet.
+
+## Testing
+
+Use `pytest` for unit and API tests, with test files named `test_*.py`. Cover supported document formats, malformed or unsupported uploads, and Markdown output. Keep tests deterministic and avoid including confidential document content. Run `python -m pytest` before submitting changes.
+
+## Commits and Pull Requests
+
+The Git history contains only an initial commit, so no established commit convention is available. Use short, imperative commit subjects (for example, `Add PDF extraction endpoint`). Pull requests should explain the change, list validation performed, link any relevant issue, and include API examples when behavior or response formats change.
