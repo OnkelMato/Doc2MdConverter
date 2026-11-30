@@ -8,7 +8,7 @@ The service accepts documents over a REST API and returns their contents as Mark
 
 The initial service exposes `GET /heartbeat`, which returns `{"status": "alive"}` when running.
 
-`POST /convert` accepts a raw document body with a `Content-Disposition` filename and currently converts UTF-8 `.txt`, `.md`, `.html`, `.htm`, `.pdf`, and `.docx` files using `src/doc2md/local_extraction.py`. HTML conversion uses `markdownify`; PDF text extraction uses `pypdf`; DOCX extraction uses `python-docx`. `GET /supported` lists local formats. Keep extraction logic in the local extractor rather than route handlers.
+`POST /convert` accepts a raw document body with a `Content-Disposition` filename and currently converts UTF-8 `.txt`, `.md`, `.html`, `.htm`, `.pdf`, and `.docx` files using strategies under `src/doc2md/local/`. Keep each format's conversion logic in its own strategy class and module; register strategies in `src/doc2md/local/registry.py`. `GET /supported` lists local formats.
 
 Clients may send `X-Document-ID`; the service returns its value in `metadata.document_id`. If omitted, the service generates a UUID.
 

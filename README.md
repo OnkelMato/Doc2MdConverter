@@ -19,7 +19,7 @@ It returns `{"status": "alive"}` when the service is running.
 
 ## Convert a document
 
-Local extraction currently supports UTF-8 `.txt`, `.md`, `.html`, `.htm`, `.pdf`, and `.docx` files. HTML files are converted with `markdownify`; PDFs use `pypdf` text extraction; DOCX files use `python-docx` for paragraphs, headings, lists, and tables. Send the file as the raw request body and provide its name in `Content-Disposition`:
+Local extraction currently supports UTF-8 `.txt`, `.md`, `.html`, `.htm`, `.pdf`, and `.docx` files through separate converter strategies in `src/doc2md/local/`. HTML files use `markdownify`; PDFs use `pypdf` text extraction; DOCX files use `python-docx` for paragraphs, headings, lists, and tables. Send the file as the raw request body and provide its name in `Content-Disposition`:
 
 ```sh
 curl -X POST \

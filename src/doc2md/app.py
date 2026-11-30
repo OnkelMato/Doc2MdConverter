@@ -7,7 +7,7 @@ from email.message import Message
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
-from .local_extraction import (
+from .local import (
     EncryptedPdfError,
     InvalidDocumentEncodingError,
     InvalidDocxError,
