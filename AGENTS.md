@@ -8,11 +8,17 @@ The service accepts documents over a REST API and returns their contents as Mark
 
 The initial service exposes `GET /heartbeat`, which returns `{"status": "alive"}` when running.
 
+`POST /convert` accepts a raw document body with a `Content-Disposition` filename and currently converts UTF-8 `.txt`, `.md`, `.html`, `.htm`, and `.pdf` files using `src/doc2md/local_extraction.py`. HTML conversion uses `markdownify`; PDF text extraction uses `pypdf`. `GET /supported` lists local formats. Keep extraction logic in the local extractor rather than route handlers.
+
+Clients may send `X-Document-ID`; the service returns its value in `metadata.document_id`. If omitted, the service generates a UUID.
+
 The following command is used to invoke the service
 
     curl -X POST \
-    -H "Content-Type: application/pdf" \
-    --data-binary "@your_document.xlsx" \
+    -H "Content-Type: application/octet-stream" \
+    -H 'Content-Disposition: attachment; filename="notes.txt"' \
+    -H 'X-Document-ID: client-doc-123' \
+    --data-binary "@notes.txt" \
     http://localhost:3243/convert
 
 The result json is as follows
@@ -25,7 +31,7 @@ The result json is as follows
         ],
         "metadata": {
             "md5_hash": "hash",
-            "size": "size in bytes",
+            "size": 123,
             "filename": "name of the file",
             "document_id": "id of the document",
             "content_type": "content type of the document"

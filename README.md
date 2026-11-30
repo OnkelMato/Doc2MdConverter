@@ -2,9 +2,10 @@
 
 ## Run locally
 
-The initial REST service uses only the Python standard library and listens on port `3243`:
+The REST service listens on port `3243`. Install its dependencies, then start it:
 
 ```sh
+python -m pip install -r requirements.txt
 PYTHONPATH=src python -m doc2md
 ```
 
@@ -15,6 +16,21 @@ curl http://localhost:3243/heartbeat
 ```
 
 It returns `{"status": "alive"}` when the service is running.
+
+## Convert a document
+
+Local extraction currently supports UTF-8 `.txt`, `.md`, `.html`, `.htm`, and `.pdf` files. HTML files are converted with `markdownify`; PDFs use `pypdf` text extraction. Send the file as the raw request body and provide its name in `Content-Disposition`:
+
+```sh
+curl -X POST \
+  -H 'Content-Type: application/octet-stream' \
+  -H 'Content-Disposition: attachment; filename="README.md"' \
+  -H 'X-Document-ID: client-doc-123' \
+  --data-binary @README.md \
+  http://localhost:3243/convert
+```
+
+The response contains the Markdown in `contents`, an empty `keywords` array, and document metadata. The value of `X-Document-ID` is returned as `metadata.document_id`; if the header is omitted, the service generates a UUID. `GET /supported` lists the currently configured local formats. Unsupported extensions return HTTP 415; invalid UTF-8 or malformed PDFs return HTTP 400. Encrypted or image-only PDFs return HTTP 422; image-only files require OCR.
 
 ## Run with Docker
 
