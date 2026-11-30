@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from .local_extraction import (
     EncryptedPdfError,
     InvalidDocumentEncodingError,
+    InvalidDocxError,
     InvalidPdfError,
     LocalExtractor,
     NoExtractableTextError,
@@ -76,6 +77,9 @@ class RequestHandler(BaseHTTPRequestHandler):
             return
         except InvalidPdfError as error:
             self._send_json(400, {"error": "invalid_pdf", "detail": str(error)})
+            return
+        except InvalidDocxError as error:
+            self._send_json(400, {"error": "invalid_docx", "detail": str(error)})
             return
         except EncryptedPdfError as error:
             self._send_json(422, {"error": "encrypted_pdf", "detail": str(error)})

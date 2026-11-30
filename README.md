@@ -19,7 +19,7 @@ It returns `{"status": "alive"}` when the service is running.
 
 ## Convert a document
 
-Local extraction currently supports UTF-8 `.txt`, `.md`, `.html`, `.htm`, and `.pdf` files. HTML files are converted with `markdownify`; PDFs use `pypdf` text extraction. Send the file as the raw request body and provide its name in `Content-Disposition`:
+Local extraction currently supports UTF-8 `.txt`, `.md`, `.html`, `.htm`, `.pdf`, and `.docx` files. HTML files are converted with `markdownify`; PDFs use `pypdf` text extraction; DOCX files use `python-docx` for paragraphs, headings, lists, and tables. Send the file as the raw request body and provide its name in `Content-Disposition`:
 
 ```sh
 curl -X POST \
@@ -30,7 +30,7 @@ curl -X POST \
   http://localhost:3243/convert
 ```
 
-The response contains the Markdown in `contents`, an empty `keywords` array, and document metadata. The value of `X-Document-ID` is returned as `metadata.document_id`; if the header is omitted, the service generates a UUID. `GET /supported` lists the currently configured local formats. Unsupported extensions return HTTP 415; invalid UTF-8 or malformed PDFs return HTTP 400. Encrypted or image-only PDFs return HTTP 422; image-only files require OCR.
+The response contains the Markdown in `contents`, an empty `keywords` array, and document metadata. The value of `X-Document-ID` is returned as `metadata.document_id`; if the header is omitted, the service generates a UUID. `GET /supported` lists the currently configured local formats. Unsupported extensions return HTTP 415; invalid UTF-8 or malformed PDFs/DOCX files return HTTP 400. Encrypted or image-only PDFs return HTTP 422; image-only PDFs and embedded DOCX images are not OCR-processed.
 
 ## Run with Docker
 
