@@ -7,6 +7,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ /app/src/
 
 ENV PYTHONPATH=/app/src
-EXPOSE 3243
+EXPOSE 3243 3244
 
-CMD ["python", "-m", "doc2md"]
+CMD ["python", "-m", "doc2md.run_services"]
